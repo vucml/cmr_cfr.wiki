@@ -9,7 +9,9 @@ cmr_cfr > scripts > run_tcm_cfrl.m is a script with example code of how to run s
 Check out cmr_cfr > functions > model > indiv_search_cfrl.m for the code that runs parameter optimization for individual participants for a few different categorized free recall experiments.  This function does a lot!  I'm going to try to unpack its contents.
 
 Let's start with the call signature for indiv_search_cfrl.m
+
 ``res = indiv_search_cfrl(experiment, fit, varargin)``
+
 * experiment is a string specifying which of a few different experiments you are running parameter optimization for.  This gets inspected by the code in a few places, but primarily in a function get_exp_info_cfrl.m, which defines the allowable values for this string.  Basically, you can set it to 'cfr', or one of several variants of 'cdcfr2' (basically specifying how you are dealing with the different distraction conditions).
 * fit is a string specifying which variant of the model you want to use.
 
