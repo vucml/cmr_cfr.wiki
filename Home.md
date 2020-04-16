@@ -77,3 +77,8 @@ Let's start with the call signature for ``indiv_search_cfrl.m``
 * ``flags`` sets options for ACCRE including wall time, disk space, number of processors, etc.
 * The code in here shows how to set up tasks for specific jobs
 
+### function: check_param_cfrl.m
+* This function contains some surprisingly critical code (by its name it just looks like it checks the parameters).
+* ``loc_vec``, ``cat_vec``, and ``sem_vec`` are created in ``prep_param_cfrl.m``
+* [Line 52-59] Creates a temporary variable ``x``, where these vectors are concatenated with one another.  ``x`` is then normalized so each vector is of unit length.  The normalized ``x`` is then stored on the parameter structure as ``pre_vec``.
+* In ``init_network_tcm.m``, existence of ``pre_vec`` parameter tells the code that distributed context is true, and then the ``pre_vec`` columns corresponding to the study items from the simulated trial are copied to a matrix ``item_vecs``. It looks like if ``net.dc`` is true, then ``param.Dfc`` and ``param.Dcf`` get hijacked.  Instead of controlling the strength of the diagonal elements of wfc / wcf, they scale the ``item_vecs``, which are then added to the item-specific columns of the ``w_fc_pre`` and ``w_cf_pre`` matrices.
