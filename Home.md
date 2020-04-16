@@ -11,7 +11,7 @@ A note: I'm starting by putting helpful information on this front page, when the
 * ``experiments = {'cfr'}`` This will run those 2 fits on the categorized free recall dataset from Morton et al. (2013).
 * ``flags = '-t 06:00:00 --mem=12gb --cpus-per-task=12';``  This ``flags`` string is used to set details of the batch job on ACCRE.  ``-t`` specifies wall time, ``mem`` specifies RAM requested.
 * ``n_rep = 10;`` This gives an example of how you might run 10 repetitions of the same search, to assess convergence.
-* ``jobs{end+1} = submit_searches_cfrl(experiments, fits, flags, 'n_workers', 12);`` This helper function is pretty short, and calls ``indiv_search_cfrl.m``.  
+* ``jobs{end+1} = submit_searches_cfrl(experiments, fits, flags, 'n_workers', 12);`` This helper function is pretty short, and calls ``indiv_search_cfrl.m``.  (see below for notes regarding its internals)
 
 Check out ``cmr_cfr > functions > model > indiv_search_cfrl.m`` for the code that runs parameter optimization for individual participants for a few different categorized free recall experiments.  This function does a lot!  I'm going to try to unpack its contents.
 
@@ -61,3 +61,12 @@ Let's start with the call signature for ``indiv_search_cfrl.m``
 * ``simdef`` is a structure created by sim_def_cfrl, which contains a subfield ``opt`` created by ``model_features_cfrl.m``.  ``opt`` specifies whether semantic cuing is used (``qsem``), and whether specific components of distributed context are being used (``sem``, ``loc``, ``cat``).
 * ``category`` is a vector with one element for each item in the wordpool, specifying the category label of that item.
 * For each of the distributed context components, this function creates a corresponding set of vectors that get saved on the param structure (elsewhere, these vectors are embedded in the wfc matrix of the model, so that activating an item's localist representation will activate the full distributed context representation).
+
+### function: submit_searches_cfrl.m
+* Call signature: ``job = submit_searches_cfrl(experiments, fits, flags, varargin)``
+* ``job`` is a handle to the submitted job (uses the batch scheduler system supported by our ``accre`` project).
+* ``experiments`` is a cell array of strings specifying which experiment each fit is fitting.
+* ``fits`` is a cell array of strings specifying which model variant should be used for each fit.
+* ``flags`` sets options for ACCRE including wall time, disk space, number of processors, etc.
+* The code in here shows how to set up tasks for specific jobs
+
