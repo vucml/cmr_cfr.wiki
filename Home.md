@@ -1,6 +1,13 @@
 The cmr_cfr project (Context Maintenance and Retrieval -- Categorized Free Recall)
 
-CMR CFR is an analysis toolbox designed (by Neal Morton) to work with Neal's forked version of the TCM/CMR code originally from the ncms_toolbox project.  This model code is currently hosted at prestonlab > tcm as a private repository, so we may have to fork the project to make it generally accessible to the lab.
+### Description
+
+CMR CFR is an analysis toolbox designed (by Neal Morton) to work with Neal's forked version of the TCM/CMR code originally from the ncms_toolbox project.
+
+### Dependencies
+* The model code is currently hosted at prestonlab > tcm as a private repository, so we may have to fork the project to make it generally accessible to the lab.
+* To run the model fits on ACCRE requires having our ``accre`` toolbox checked out of SVN and set up on ACCRE.  We should move this project from SVN to GitHub.
+* Some functions may call behavioral analysis functions from our EMBAM toolbox.
 
 A note: I'm starting by putting helpful information on this front page, when there's enough detail for any one topic it can be moved to a sub-page.
 
