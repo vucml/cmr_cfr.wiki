@@ -7,6 +7,11 @@ A note: I'm starting by putting helpful information on this front page, when the
 ### Running parameter optimization
 
 ``cmr_cfr > scripts > run_tcm_cfrl.m`` is a script with example code of how to run some different model fits and how to use associated helper functions.  It gives examples of how to launch a set of individual subject model fits for a given experiment.   
+* ``fits = {'local' 'local_cat_wikiw2v'}`` This will run 2 separate fits using the 2 versions of the model specified by these fit strings, see below. 
+* ``experiments = {'cfr'}`` This will run those 2 fits on the categorized free recall dataset from Morton et al. (2013).
+* ``flags = '-t 06:00:00 --mem=12gb --cpus-per-task=12';``  This ``flags`` string is used to set details of the batch job on ACCRE.  ``-t`` specifies wall time, ``mem`` specifies RAM requested.
+* ``n_rep = 10;`` This gives an example of how you might run 10 repetitions of the same search, to assess convergence.
+* ``jobs{end+1} = submit_searches_cfrl(experiments, fits, flags, 'n_workers', 12);`` This helper function is pretty short, and calls ``indiv_search_cfrl.m``.  
 
 Check out ``cmr_cfr > functions > model > indiv_search_cfrl.m`` for the code that runs parameter optimization for individual participants for a few different categorized free recall experiments.  This function does a lot!  I'm going to try to unpack its contents.
 
