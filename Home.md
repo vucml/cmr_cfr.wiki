@@ -35,6 +35,18 @@ Let's start with the call signature for ``indiv_search_cfrl.m``
 * ``fstruct.f_logl`` is the function handle for the log-likelihood function, which may either wrap a set of compiled MEX functions or an equivalent set of matlab functions.
 * ``fstruct.f_check_param`` is a function handle for a helper function that checks that the parameter structure being evaluated is properly formatted, and also converts the parameter values proposed by the optimization function into fields on a parameter structure.
 
+### function: indiv_search_cfrl.m
+* [Lines 46-58] Process the varargin property/value pairs using ``propval`` to set basic features of the search.
+* Set up the pool of parallel workers
+* Create the ``simdef`` structure using ``sim_def_cfrl``
+* Call ``search_opt_cfrl`` to set the parameters of the search algorithm (e.g., ``de`` / differential evolution)
+* Start populating the ``fstruct`` structure with ``data`` and ``param_info``
+* Use ``prep_param_cfrl`` to put the semantic vectors on the param structure.
+* Set the log-likelihood function ``f_logl`` and the function to check parameters.
+* [[Lines 88-114] Set the random stream such that if you are running multiple searches they are assigned different random streams.
+* [Lines 116-126] Call the subfunction ``run_search`` multiple times to actually launch the optimization for individual participants.  The code does this with a parfor loop if you have parallel processing configured, otherwise it uses a for loop.  This returns a cell array with the results for individual participants.
+* 
+
 ### function: get_exp_info_cfrl.m
 * given a string specifying the experiment name, this helps set the file paths for key files the code will need access to, including the data structure with the behavioral data of the experiment, and the file with semantic vector space information. 
 
