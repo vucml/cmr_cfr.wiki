@@ -6,4 +6,7 @@
 ### Notes
 * I ran the ``run_accre_search`` function and the jobs have started to finish.  
 * ``load runs/Job18/Task1.out.mat`` one of the variables in the workspace is ``argsout``, which is a cell array with a struct array in the first (and only) cell.  ``argsout{1}(1:29)``, there's one structure element for each individual participant that was fit.  ``argsout{1}(1).fstruct`` has a field ``model_type``, which is ``tcm_dc_loc``.  This structure has all the results for one of the searches, including the best-fitting parameters and the log-likelihood fitness value.  At this point it looks like these didn't save to disk in the results directory, I'm not sure why.  I believe Neal has some scripts for grabbing results from the Task output structure, perhaps because this is a common occurrence.
-* Localist context ``sum([argsout{1}(:).fitness]) = 27322``
+* Localist context, Job 18: ``sum([argsout{1}(:).fitness]) = 27322``
+* Localist context, Job 19: ``sum([argsout{1}(:).fitness]) = 27314`` (there will be 10 of these)
+* 27322, 27314, 27326, 27316
+* As this is just running maximum likelihood estimation, I think the right thing to do is just take the parameter settings associated with the best likelihood for each participant.
