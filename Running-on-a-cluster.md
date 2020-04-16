@@ -2,3 +2,7 @@
 * Set up your ``startup.m`` file so it will add the necessary projects to your Matlab path.  You'll need the accre SVN project.  The ``tcm`` project has an ``init_tcm`` function that can be called within startup.m, and ``cmr_cfr`` has ``init_cfr``.
 * Load the Matlab module at the ACCRE command line: ``module load MATLAB/2019a``
 * Try out one of the basic scripts, e.g. ``scripts/run_accre_search.m``.  Edit the ``'proj_dir'`` and ``'res_dir'`` paths as needed to reflect your local directory structure.
+
+### Notes
+* I ran the ``run_accre_search`` function and the jobs have started to finish.  
+* ``load runs/Job18/Task1.out.mat`` one of the variables in the workspace is ``argsout``, which is a cell array with a struct array in the first (and only) cell.  ``argsout{1}(1:29)``, there's one structure element for each individual participant that was fit.  ``argsout{1}(1).fstruct`` has a field ``model_type``, which is ``tcm_dc_loc``.
