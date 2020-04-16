@@ -55,9 +55,8 @@ Let's start with the call signature for ``indiv_search_cfrl.m``
 * Start populating the ``fstruct`` structure with ``data`` and ``param_info``
 * Use ``prep_param_cfrl`` to put the semantic vectors on the param structure.
 * Set the log-likelihood function ``f_logl`` and the function to check parameters.
-* [[Lines 88-114] Set the random stream such that if you are running multiple searches they are assigned different random streams.
+* [Lines 88-114] Set the random stream such that if you are running multiple searches they are assigned different random streams.
 * [Lines 116-126] Call the subfunction ``run_search`` multiple times to actually launch the optimization for individual participants.  The code does this with a parfor loop if you have parallel processing configured, otherwise it uses a for loop.  This returns a cell array with the results for individual participants.
-* 
 
 ### function: get_exp_info_cfrl.m
 * given a string specifying the experiment name, this helps set the file paths for key files the code will need access to, including the data structure with the behavioral data of the experiment, and the file with semantic vector space information. 
@@ -81,4 +80,4 @@ Let's start with the call signature for ``indiv_search_cfrl.m``
 * This function contains some surprisingly critical code (by its name it just looks like it checks the parameters).
 * ``loc_vec``, ``cat_vec``, and ``sem_vec`` are created in ``prep_param_cfrl.m``
 * [Line 52-59] Creates a temporary variable ``x``, where these vectors are concatenated with one another.  ``x`` is then normalized so each vector is of unit length.  The normalized ``x`` is then stored on the parameter structure as ``pre_vec``.
-* In ``init_network_tcm.m``, existence of ``pre_vec`` parameter tells the code that distributed context is true, and then the ``pre_vec`` columns corresponding to the study items from the simulated trial are copied to a matrix ``item_vecs``. It looks like if ``net.dc`` is true, then ``param.Dfc`` and ``param.Dcf`` get hijacked.  Instead of controlling the strength of the diagonal elements of wfc / wcf, they scale the ``item_vecs``, which are then added to the item-specific columns of the ``w_fc_pre`` and ``w_cf_pre`` matrices.
+* In ``init_network_tcm.m``, existence of ``pre_vec`` parameter tells the code that distributed context is true (``net.dc = true``), and then the ``pre_vec`` columns corresponding to the study items from the simulated trial are copied to a matrix ``item_vecs``. It looks like if ``net.dc`` is true, then ``param.Dfc`` and ``param.Dcf`` get hijacked.  Instead of controlling the strength of the diagonal elements of wfc / wcf, they scale the ``item_vecs``, which are then added to the item-specific columns of the ``w_fc_pre`` and ``w_cf_pre`` matrices.
