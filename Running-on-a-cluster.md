@@ -7,6 +7,9 @@
 * From the ACCRE project: ``cl = getCluster()`` will give you a cluster object.
 * ``cl.Jobs`` will then give you a list of your Job objects.  Anything that has a directory in your ``runs`` directory should show up in this list.  My search above started with Job18: ``cl.Jobs(18)`` gives me details on that job.
 * I recovered the results of my 10 replications of ``dc_local``, ``dc_local_cat``, and ``dc_local_cat_wikiw2v``, using:  ``res = load_rep_de_cfrl(cl.Jobs(18:27))``.  Then I saved the results in ``~/sims/cfr/res_local_cat_wikiw2v_variants.mat``.  This save file is over 2GB.
+* ``sum([res.cfr_local.stats(:).fitness])`` -> 27296
+* ``sum([res.cfr_local_cat.stats(:).fitness])`` -> 26068
+* ``sum([res.cfr_local_cat_wikiw2v.stats(:).fitness])`` -> 25967
 * My 10 replications of ``fit: 'hybrid_dc_loc_cat_qi'`` are running in Jobs 38 to 47.
 
 ### Notes
