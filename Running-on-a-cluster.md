@@ -12,4 +12,4 @@
 * As this is just running maximum likelihood estimation, I think the right thing to do is just take the parameter settings associated with the best likelihood for each participant.
 * From the ACCRE project: ``cl = getCluster()`` will give you a cluster object.
 * ``cl.Jobs`` will then give you a list of your Job objects.  My search above started with Job18: ``cl.Jobs(18)`` gives me details on that job.
-* ``res = load_rep_de_cfrl(cl.Jobs(18))``
+* ``res = load_rep_de_cfrl(cl.Jobs(18:27))``
