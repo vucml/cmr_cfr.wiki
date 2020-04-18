@@ -3,6 +3,12 @@
 * Load the Matlab module at the ACCRE command line: ``module load MATLAB/2019a``
 * Try out one of the basic scripts, e.g. ``scripts/run_accre_search.m``.  Edit the ``'proj_dir'`` and ``'res_dir'`` paths as needed to reflect your local directory structure.
 
+### Finding the results of a finished search
+* From the ACCRE project: ``cl = getCluster()`` will give you a cluster object.
+* ``cl.Jobs`` will then give you a list of your Job objects.  Anything that has a directory in your ``runs`` directory should show up in this list.  My search above started with Job18: ``cl.Jobs(18)`` gives me details on that job.
+* I recovered the results of my 10 replications of ``dc_local``, ``dc_local_cat``, and ``dc_local_cat_wikiw2v``, using:  ``res = load_rep_de_cfrl(cl.Jobs(18:27))``.  Then I saved the results in ``~/sims/cfr/res_local_cat_wikiw2v_variants.mat``.  This save file is over 2GB.
+* My 10 replications of ``fit: 'hybrid_dc_loc_cat_qi'`` are running in Jobs 38 to 47.
+
 ### Notes
 * I created the ``run_accre_search`` function to store the different calls to ``submit_searches_cfrl``.  
 * ``load runs/Job18/Task1.out.mat`` one of the variables in the workspace is ``argsout``, which is a cell array with a struct array in the first (and only) cell.  ``argsout{1}(1:29)``, there's one structure element for each individual participant that was fit.  ``argsout{1}(1).fstruct`` has a field ``model_type``, which is ``tcm_dc_loc``.  This structure has all the results for one of the searches, including the best-fitting parameters and the log-likelihood fitness value.  At this point it looks like these didn't save to disk in the results directory, I'm not sure why.  I believe Neal has some scripts for grabbing results from the Task output structure, perhaps because this is a common occurrence.
@@ -10,7 +16,4 @@
 * Localist context, Job 19: ``sum([argsout{1}(:).fitness]) = 27314`` (there will be 10 of these)
 * 27322, 27314, 27326, 27316
 * As this is just running maximum likelihood estimation, I think the right thing to do is just take the parameter settings associated with the best likelihood for each participant.
-* From the ACCRE project: ``cl = getCluster()`` will give you a cluster object.
-* ``cl.Jobs`` will then give you a list of your Job objects.  My search above started with Job18: ``cl.Jobs(18)`` gives me details on that job.
-* My 10 replications of ``dc_local``, ``dc_local_cat``, and ``dc_local_cat_wikiw2v``.  ``res = load_rep_de_cfrl(cl.Jobs(18:27))``
-* My 10 replications of ``fit: 'hybrid_dc_loc_cat_qi'``
+
