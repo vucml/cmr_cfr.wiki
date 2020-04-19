@@ -11,6 +11,9 @@ CMR CFR is an analysis toolbox designed (by Neal Morton) to work with Neal's for
 
 A note: I'm starting by putting helpful information on this front page, when there's enough detail for any one topic it can be moved to a sub-page.
 
+### Bugs?
+* cfr_wikiw2v file has sem_mat with all 1s in it.  I fixed the one in the ``refactor-search-branch`` of cmr_cfr, but it looks like there's still a corrupted copy in the ``tcm`` project.
+
 ### Running parameter optimization
 
 ``cmr_cfr > scripts > run_tcm_cfrl.m`` is a script with example code of how to run some different model fits and how to use associated helper functions.  It gives examples of how to launch a set of individual subject model fits for a given experiment.   
