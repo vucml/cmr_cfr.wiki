@@ -13,6 +13,9 @@
 * My 10 replications of ``fit: 'hybrid_dc_loc_cat_qi'`` are running in Jobs 38 to 47.
 * ``sum([res.cfr_hybrid_dc_loc_cat_qi.stats(:).fitness])`` -> 26085 (there was a bug: sem_mat all 1s)
 * Pushed fix to sem_mat, re-running these hybrid fits as Jobs 48 to 57.
+* ``cfr_hybrid_dc_loc_cat_qi`` results ``sum(res.logl)`` -> 25892 (better way to get overall fitness!)
+* Hybrid model with category information in context but distributional semantic context in the feature layer is preferred over one with both category information and distributional semantic context in the context layer.  It is better to have distributional semantic information somewhere in the model vs not at all, and even better when the distributional semantic information is short-lived, and isn't integrated into the context representation.
+* Move this to a separate page for describing results and interpretation. 
 
 ### Notes
 * I created the ``run_accre_search`` function to store the different calls to ``submit_searches_cfrl``.  
