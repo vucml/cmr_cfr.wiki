@@ -1,21 +1,16 @@
 ### Running model fits on ACCRE (Vanderbilt cluster)
-* Set up your ``startup.m`` file so it will add the necessary projects to your Matlab path.  You'll need the accre SVN project.  The ``tcm`` project has an ``init_tcm`` function that can be called within startup.m, and ``cmr_cfr`` has ``init_cfr``.
+* Set up your ``startup.m`` file so it will add the necessary projects to your Matlab path.  You'll need the accre SVN project from the Polyn lab.  The ``tcm`` and ``cmr_cfr`` projects both have initialization scripts that can be called within startup.m: ``init_tcm``, ``init_cfr``.
 * Load the Matlab module at the ACCRE command line: ``module load MATLAB/2019a``
-* Try out one of the basic scripts, e.g. ``scripts/run_accre_search.m``.  Edit the ``'proj_dir'`` and ``'res_dir'`` paths as needed to reflect your local directory structure.
+* launch ``matlab``
+* Try out one of the basic scripts, e.g. ``scripts/run_accre_search.m``.  Edit the ``'proj_dir'`` and ``'res_dir'`` paths as needed to reflect your local directory structure.  This function takes a string as an argument specifying which code you want to run: ``run_accre_search('hybrid_fit')``
+* This function will run ``submit_searches_cfrl`` which uses ``createTask`` to submit the jobs.  It will print to screen whether it successfully submits the jobs.  Once all the jobs are submitted, you'll get the Matlab command line back, and you can quit out of Matlab.
+* At the ACCRE command line: ``squeue -u your-username`` will give a list of all the jobs that you have in the queue.  For me: ``squeue -u polynsm``.
 
 ### Finding the results of a finished search
 * From the ACCRE project: ``cl = getCluster()`` will give you a cluster object.
-* ``cl.Jobs`` will then give you a list of your Job objects.  Anything that has a directory in your ``runs`` directory should show up in this list.  My search above started with Job18: ``cl.Jobs(18)`` gives me details on that job.
-* I recovered the results of my 10 replications of ``dc_local``, ``dc_local_cat``, and ``dc_local_cat_wikiw2v``, using:  ``res = load_rep_de_cfrl(cl.Jobs(18:27))``.  Then I saved the results in ``~/sims/cfr/res_local_cat_wikiw2v_variants.mat``.  This save file is over 2GB.
-* ``sum([res.cfr_local.stats(:).fitness])`` -> 27296
-* ``sum([res.cfr_local_cat.stats(:).fitness])`` -> 26068
-* ``sum([res.cfr_local_cat_wikiw2v.stats(:).fitness])`` -> 25967
-* My 10 replications of ``fit: 'hybrid_dc_loc_cat_qi'`` are running in Jobs 38 to 47.
-* ``sum([res.cfr_hybrid_dc_loc_cat_qi.stats(:).fitness])`` -> 26085 (there was a bug: sem_mat all 1s)
-* Pushed fix to sem_mat, re-running these hybrid fits as Jobs 48 to 57.
-* ``cfr_hybrid_dc_loc_cat_qi`` results ``sum(res.logl)`` -> 25892 (better way to get overall fitness!)
-* Hybrid model with category information in context but distributional semantic context in the feature layer is preferred over one with both category information and distributional semantic context in the context layer.  It is better to have distributional semantic information somewhere in the model vs not at all, and even better when the distributional semantic information is short-lived, and isn't integrated into the context representation.
-* Move this to a separate page for describing results and interpretation. 
+* ``cl.Jobs`` will then give you a list of your Job objects.  Anything that has a directory in your ``runs`` directory should show up in this list.  Say I run a search that starts with Job18: ``cl.Jobs(18)`` gives me details on that job.
+* A full differential evolution search with the MEX code takes 2 to 2.5 hours usually for me.  In the ``run_accre_search`` code, it runs 10 replications of the search, each of which gets run as a separate task.
+* There is a helper function that digs through the cluster output directories and aggregates results across your replications, finding the best-fitting parameter set for each participant: ``res = load_rep_de_cfrl(cl.Jobs(18:27))``.  Here, you can look at your ``cl.Jobs`` list to figure out the right indices.  The first column will tell you the indices to put in the parentheses, the second column will tell you the corresponding job number for each index. 
 
 ### Notes
 * I created the ``run_accre_search`` function to store the different calls to ``submit_searches_cfrl``.  
