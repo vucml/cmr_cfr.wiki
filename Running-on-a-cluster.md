@@ -12,13 +12,6 @@
 * A full differential evolution search with the MEX code takes 2 to 2.5 hours usually for me.  In the ``run_accre_search`` code, it runs 10 replications of the search, each of which gets run as a separate task.
 * There is a helper function that digs through the cluster output directories and aggregates results across your replications, finding the best-fitting parameter set for each participant: ``res = load_rep_de_cfrl(cl.Jobs(18:27))``.  Here, you can look at your ``cl.Jobs`` list to figure out the right indices.  The first column will tell you the indices to put in the parentheses, the second column will tell you the corresponding job number for each index. 
 
-### Notes
-* I created the ``run_accre_search`` function to store the different calls to ``submit_searches_cfrl``.  
-* ``load runs/Job18/Task1.out.mat`` one of the variables in the workspace is ``argsout``, which is a cell array with a struct array in the first (and only) cell.  ``argsout{1}(1:29)``, there's one structure element for each individual participant that was fit.  ``argsout{1}(1).fstruct`` has a field ``model_type``, which is ``tcm_dc_loc``.  This structure has all the results for one of the searches, including the best-fitting parameters and the log-likelihood fitness value.  At this point it looks like these didn't save to disk in the results directory, I'm not sure why.  I believe Neal has some scripts for grabbing results from the Task output structure, perhaps because this is a common occurrence.
-* Localist context, Job 18: ``sum([argsout{1}(:).fitness]) = 27322``
-* Localist context, Job 19: ``sum([argsout{1}(:).fitness]) = 27314`` (there will be 10 of these)
-* 27322, 27314, 27326, 27316
-* As this is just running maximum likelihood estimation, I think the right thing to do is just take the parameter settings associated with the best likelihood for each participant.
-
-* Participant 1, full dc search, logl = 853.4931
-* Participant 1, hybrid search, logl = 860.9724.  Problem with hybrid search: It is using the corrupted semantic similarity scores that are all set to 1.0.
+### Other notes
+* ``load_rep_de_cfrl`` is a specific function that works with simulations of the categorized free recall experiments.  If this function is not appropriate, and you are looking for how to find the results of some cluster job, you can directly access the files saved in the ``runs`` directory of your home directory on ACCRE.
+* Here's an example from one of my ``run_accre_searches`` runs: ``load runs/Job18/Task1.out.mat``. One of the variables in the workspace is ``argsout``, which is a cell array with a struct array in the first (and only) cell.  ``argsout{1}(1:29)``, there's one structure element for each individual participant that was fit.  ``argsout{1}(1).fstruct`` has a field ``model_type``, which is ``tcm_dc_loc``.  This structure has all the results for one of the searches, including the best-fitting parameters and the log-likelihood fitness value.
