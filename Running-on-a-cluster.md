@@ -21,3 +21,5 @@
 * 27322, 27314, 27326, 27316
 * As this is just running maximum likelihood estimation, I think the right thing to do is just take the parameter settings associated with the best likelihood for each participant.
 
+* Participant 1, full dc search, logl = 853.4931
+* Participant 1, hybrid search, logl = 860.9724.  Problem with hybrid search: It is using the corrupted semantic similarity scores that are all set to 1.0.
