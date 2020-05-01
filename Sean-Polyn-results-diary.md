@@ -1,3 +1,8 @@
+### Notes regarding getting best-fits and summary statistics for the distributed context models  
+
+* I created a script: ```cmr_cfr/scripts/run_best_param_generative_cfrl.m```.  It calls a function: ```cmr_cfr/functions/model/run_res_indiv_best_params_cfrl.m``` which loads in the results structure for a particular model variant, runs generative simulations for each participant, and stitches these together into a single data structure.
+* I currently have data structures (```n_rep = 10```) for the I, IC, and ICS variants of the model, saved locally in ```~/Science/Analysis/catFR/sims/``` as ```cfr_local_stats.mat```, ```cfr_local_cat_stats.mat```, and ```cfr_local_cat_wikiw2v_stats.mat```. 
+
 ### Notes regarding distributed context vs hybrid model
 
 * I recovered the results of my 10 replications of ``dc_local``, ``dc_local_cat``, and ``dc_local_cat_wikiw2v``, using:  ``res = load_rep_de_cfrl(cl.Jobs(18:27))``.  Then I saved the results in ``~/sims/cfr/res_local_cat_wikiw2v_variants.mat``.  This save file is over 2GB.
