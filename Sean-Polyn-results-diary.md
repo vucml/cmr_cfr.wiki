@@ -3,13 +3,18 @@
 * I created a script: ```cmr_cfr/scripts/run_best_param_generative_cfrl.m```.  It calls a function: ```cmr_cfr/functions/model/run_res_indiv_best_params_cfrl.m``` which loads in the results structure for a particular model variant, runs generative simulations for each participant, and stitches these together into a single data structure.
 * I currently have data structures (```n_rep = 10```) for the I, IC, and ICS variants of the model, saved locally in ```~/Science/Analysis/catFR/sims/``` as ```cfr_local_stats.mat```, ```cfr_local_cat_stats.mat```, and ```cfr_local_cat_wikiw2v_stats.mat```. 
 * I now have run summary statistics for all 7 model variants, saved on my MBP.  The parameter structures are saved on ACCRE in ```scratch/polynlab/polynsm/sims/cfr```.
+* Log-likelihoods:
+  * I: -27296
+  * C: -28245
+  * S: -28361
+  * IC: -26068
+  * IS: -26588
+  * CS: -27937
+  * ICS: -25967
 
 ### Notes regarding distributed context vs hybrid model
 
 * I recovered the results of my 10 replications of ``dc_local``, ``dc_local_cat``, and ``dc_local_cat_wikiw2v``, using:  ``res = load_rep_de_cfrl(cl.Jobs(18:27))``.  Then I saved the results in ``~/sims/cfr/res_local_cat_wikiw2v_variants.mat``.  This save file is over 2GB.
-* ``sum([res.cfr_local.stats(:).fitness])`` -> 27296
-* ``sum([res.cfr_local_cat.stats(:).fitness])`` -> 26068
-* ``sum([res.cfr_local_cat_wikiw2v.stats(:).fitness])`` -> 25967
 * My 10 replications of ``fit: 'hybrid_dc_loc_cat_qi'`` are running in Jobs 38 to 47.
 * ``sum([res.cfr_hybrid_dc_loc_cat_qi.stats(:).fitness])`` -> 26085 (there was a bug: sem_mat all 1s)
 * Pushed fix to sem_mat, re-running these hybrid fits as Jobs 48 to 57.
