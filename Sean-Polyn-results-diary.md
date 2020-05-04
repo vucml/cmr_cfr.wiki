@@ -2,6 +2,7 @@
 
 * I created a script: ```cmr_cfr/scripts/run_best_param_generative_cfrl.m```.  It calls a function: ```cmr_cfr/functions/model/run_res_indiv_best_params_cfrl.m``` which loads in the results structure for a particular model variant, runs generative simulations for each participant, and stitches these together into a single data structure.
 * I currently have data structures (```n_rep = 10```) for the I, IC, and ICS variants of the model, saved locally in ```~/Science/Analysis/catFR/sims/``` as ```cfr_local_stats.mat```, ```cfr_local_cat_stats.mat```, and ```cfr_local_cat_wikiw2v_stats.mat```. 
+* I now have run summary statistics for all 7 model variants, saved on my MBP.  The parameter structures are saved on ACCRE in ```scratch/polynlab/polynsm/sims/cfr```.
 
 ### Notes regarding distributed context vs hybrid model
 
