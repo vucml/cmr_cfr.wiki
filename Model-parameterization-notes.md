@@ -1,0 +1,9 @@
+## NWM Notes 2020-05-10
+
+I'm reworking the model parameterization to try to avoid some problems with parameter tradeoff and interpretability.
+
+* For now, I'm not including an intercept on the connection matrices (Afc and Acf), as that complicates things a fair bit. Removing it means that the FC/CF connections are related to pattern similarity (e.g., correlation between semantic vectors) rather than some arbitrary weight.
+* FC and CF connections are applied using the same weighting parameters. This doesn't have to be the case; for example, semantics could be weighted more heavily during retrieval when cuing with context compared to updating context during encoding or after retrieval. But it's simpler to keep the weights fixed across matrices. 
+* Weights on FC/CF connections are scaled by their L2 norms. This keeps the c_in vectors at a fixed length of 1. I've also set all the components of the FC/CF patterns so they have length 1. The idea is to keep things as constant as possible to avoid parameter tradeoff.
+* Learning rate and pre-experimental connection weights are fixed to sum to 1. The learning rate varies from 0 to 1. This should be easier to fit than having the range be unconstrained. For models with FF connections, there is a scaling parameter Sff that must be positive but is free to be greater than 1. Then that parameter is defined relative to the sum of the FC/CF connection weights.
+* Weights within the FC/CF connections will be more constrained so that, for a model N subregions, there are N-1 weighting parameters. For 2 subregions, weights are w and 1-w. For 3 subregions, weights are w1, 1-w1, and w2. The w1 must be between 0 and 1; w2 just needs to be positive, but can be greater than 1. I believe that doesn't lose any generality for the weighting. I tried something similar before and found it was harder to fit, but I don't think I've tried it this way exactly.
