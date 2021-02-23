@@ -3,4 +3,4 @@
 * `cmr_cfr/bin/downsample_images.sh` - use ImageMagick to downsample images to 300 dpi
 
 # Network patterns
-* `cmr_cfr/jupyter/create_patterns.ipynb` - given a MAT-file with wiki2vec patterns and an HDF5 file with wiki2USE patterns, create standard patterns for use in a model network
+* `cmr_cfr/jupyter/create_patterns.ipynb` - given a MAT-file with wiki2vec patterns and an HDF5 file with wiki2USE patterns, create standard patterns for use in a model network. Also validate pattern scaling to make sure that vector and similarity patterns associate items in the same way
