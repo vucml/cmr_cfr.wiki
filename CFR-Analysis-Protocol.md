@@ -58,5 +58,4 @@ Get text for the 2015 version and copy just the improved articles:
 ### Create model weight patterns
 
 * `embed_articles ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles_edited ~/Dropbox/work/cmr_cfr/cfr/wiki2use/vectors.hdf5`
-* run `cmr_cfr/jupyter/create_patterns.ipynb` to generate `~/Dropbox/work/cmr_cfr/cfr/cfr_patterns.hdf5`
-
+* Run `cmr_cfr/jupyter/create_patterns.ipynb` to generate `~/Dropbox/work/cmr_cfr/cfr/cfr_patterns.hdf5`
