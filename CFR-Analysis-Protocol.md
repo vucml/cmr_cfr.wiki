@@ -29,7 +29,7 @@ A few articles from the 2008 version didn't match the item well and were taken f
 * Download Wikipedia dump archived on 2015-02-19
 * `wikiextractor -o ~/Dropbox/data/wikipedia/text/2015-02-19/ ~/Dropbox/data/wikipedia/dumps/enwiki-20150219-pages-articles.xml`
 
-### Create vectors
+### Get text for each item
 
 Install yet another environment to avoid dependency issues:
 * `conda create -n cfr_use python=3.8`
