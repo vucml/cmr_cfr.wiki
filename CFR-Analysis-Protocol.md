@@ -73,3 +73,7 @@ Get text for the 2015 version and copy just the improved articles:
   * `cfr_submit_fit_cmr.py loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -t 0.000010 -n 10 -j 68 -r 50`
 * Make HTML reports for the fits
   * `cfr_plot_fit.py ~/work/cmr_cfr/cfr/cfr_eeg_mixed.csv ~/work/cmr_cfr/cfr/cfr_patterns.hdf5 ~/work/cmr_cfr/cfr/fits/v5/cmrs_fcf-loc`
+* Plot fitted behavior
+  * Run `cmr_cfr/jupyter/plot_model_fit_sim1.ipynb`
+* Plot model comparison
+  * Run `cmr_cfr/jupyter/plot_model_comp_sim1.ipynb`
