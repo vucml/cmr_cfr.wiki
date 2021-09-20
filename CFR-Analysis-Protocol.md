@@ -42,7 +42,8 @@ Get text for the 2008 version:
 * `export_articles ~/Dropbox/data/wikipedia/text/2008-01-03/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles`
 * `wiki_remove_tags ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles_edited`
 
-Get text for the 2015 version:
-* `wiki_header ~/Dropbox/data/wikipedia/text/2008-01-03`
-* `wiki_check_map ~/Dropbox/data/wikipedia/text/2008-01-03/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv`
-* `export_articles ~/Dropbox/data/wikipedia/text/2008-01-03/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles`
+Get text for the 2015 version and copy just the improved articles:
+* `wiki_header ~/Dropbox/data/wikipedia/text/2015-02-19`
+* `wiki_check_map ~/Dropbox/data/wikipedia/text/2015-02-19/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/cfr_2015/item_map.csv`
+* `export_articles ~/Dropbox/data/wikipedia/text/2015-02-19/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/cfr_2015/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/cfr_2015/articles`
+* `cp ~/Dropbox/work/cmr_cfr/cfr/wiki2use/cfr_2015/articles/{BIG\ BEN,GATEWAY\ ARCH,WASHINGTON\ SQUARE\ ARCH,SUPREME\ COURT}.txt ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles_edited`
