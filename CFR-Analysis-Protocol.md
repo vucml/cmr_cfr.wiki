@@ -1,7 +1,10 @@
-# Analysis on local machine
+# Installation
 
 
-## Install scripts
+## Install on local machine
+
+
+### Install scripts
 
 * `conda create -n cfr python=3.8`
 * `conda activate cfr`
@@ -12,10 +15,13 @@
 * `pip install -m ipykernel install --user --name cfr`
 
 
-## Launch Jupyter
+### Launch Jupyter
 
 * `. .profile`
 * `jupyter lab &`
+
+
+# Analysis
 
 
 ## Create distributed semantic model
