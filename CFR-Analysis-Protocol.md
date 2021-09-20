@@ -31,4 +31,18 @@ A few articles from the 2008 version didn't match the item well and were taken f
 
 ### Create vectors
 
+Install yet another environment to avoid dependency issues:
+* `conda create -n cfr_use python=3.8`
+* `conda activate cfr_use`
+* `pip install wikivector`
 
+Get text for the 2008 version:
+* `wiki_header ~/Dropbox/data/wikipedia/text/2008-01-03`
+* `wiki_check_map ~/Dropbox/data/wikipedia/text/2008-01-03/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv`
+* `export_articles ~/Dropbox/data/wikipedia/text/2008-01-03/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles`
+* `wiki_remove_tags ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles_edited`
+
+Get text for the 2015 version:
+* `wiki_header ~/Dropbox/data/wikipedia/text/2008-01-03`
+* `wiki_check_map ~/Dropbox/data/wikipedia/text/2008-01-03/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv`
+* `export_articles ~/Dropbox/data/wikipedia/text/2008-01-03/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles`
