@@ -65,3 +65,11 @@ Get text for the 2015 version and copy just the improved articles:
 
 * `embed_articles ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles_edited ~/Dropbox/work/cmr_cfr/cfr/wiki2use/vectors.hdf5`
 * Run `cmr_cfr/jupyter/create_patterns.ipynb` to generate `~/Dropbox/work/cmr_cfr/cfr/cfr_patterns.hdf5`
+
+
+## Simulation analysis 1 (components of context)
+
+* Print commands to run parameter searches for the 7 model variants
+  * `cfr_submit_fit_cmr.py loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -t 0.000010 -n 10 -j 68 -r 50`
+* Make HTML reports for the fits
+  * `cfr_plot_fit.py ~/work/cmr_cfr/cfr/cfr_eeg_mixed.csv ~/work/cmr_cfr/cfr/cfr_patterns.hdf5 ~/work/cmr_cfr/cfr/fits/v5/cmrs_fcf-loc`
