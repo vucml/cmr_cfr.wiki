@@ -1,5 +1,6 @@
 # Analysis on local machine
 
+
 ## Install scripts
 
 * `conda create -n cfr python=3.8`
@@ -10,11 +11,15 @@
 * `pip install jupyterlab`
 * `pip install -m ipykernel install --user --name cfr`
 
+
 ## Launch Jupyter
+
 * `. .profile`
 * `jupyter lab &`
 
+
 ## Create distributed semantic model
+
 
 ### Extract Wikipedia text
 
@@ -28,6 +33,7 @@ Most articles are taken from an archive saved just before the experiment was run
 A few articles from the 2008 version didn't match the item well and were taken from the 2015-02-19 version instead:
 * Download Wikipedia dump archived on 2015-02-19
 * `wikiextractor -o ~/Dropbox/data/wikipedia/text/2015-02-19/ ~/Dropbox/data/wikipedia/dumps/enwiki-20150219-pages-articles.xml`
+
 
 ### Get text for each item
 
@@ -47,3 +53,10 @@ Get text for the 2015 version and copy just the improved articles:
 * `wiki_check_map ~/Dropbox/data/wikipedia/text/2015-02-19/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/cfr_2015/item_map.csv`
 * `export_articles ~/Dropbox/data/wikipedia/text/2015-02-19/header.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/cfr_2015/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/cfr_2015/articles`
 * `cp ~/Dropbox/work/cmr_cfr/cfr/wiki2use/cfr_2015/articles/{BIG\ BEN,GATEWAY\ ARCH,WASHINGTON\ SQUARE\ ARCH,SUPREME\ COURT}.txt ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles_edited`
+
+
+### Create model weight patterns
+
+* `embed_articles ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles_edited ~/Dropbox/work/cmr_cfr/cfr/wiki2use/vectors.hdf5`
+* run `cmr_cfr/jupyter/create_patterns.ipynb` to generate `~/Dropbox/work/cmr_cfr/cfr/cfr_patterns.hdf5`
+
