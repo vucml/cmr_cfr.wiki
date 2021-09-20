@@ -77,3 +77,13 @@ Get text for the 2015 version and copy just the improved articles:
   * Run `cmr_cfr/jupyter/plot_model_fit_sim1.ipynb`
 * Plot model comparison
   * Run `cmr_cfr/jupyter/plot_model_comp_sim1.ipynb`
+
+
+## Simulation analysis 2 (context updating)
+
+* Context updating rate (beta) can vary between sublayers of context
+  * `cfr_submit_fit_cmr.py loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50`
+* For the distributed sublayers, context only reflects the most recent recall
+  * `cfr_submit_fit_cmr.py loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -p B_enc-B_rec -f B_rec_cat=1-B_rec_use=1 -n 5 -j 68 -t 0.000010 -r 50`
+* The MP16 model (context only has localist units, but item-item associations can influence recall)
+  * `cfr_submit_fit_cmr.py loc cat-use ~/work/cmr_cfr/cfr/fits/v5 -s -n 5 -j 68 -t 0.000010 -r 50`
