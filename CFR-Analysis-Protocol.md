@@ -17,7 +17,7 @@
 
 ### Launch Jupyter
 
-* `. .profile`
+* `. .profile` - edit this to set the paths to results, figures, and model fits
 * `jupyter lab &`
 
 
