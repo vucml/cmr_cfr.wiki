@@ -87,3 +87,10 @@ Get text for the 2015 version and copy just the improved articles:
   * `cfr_submit_fit_cmr.py loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -p B_enc-B_rec -f B_rec_cat=1-B_rec_use=1 -n 5 -j 68 -t 0.000010 -r 50`
 * The MP16 model (context only has localist units, but item-item associations can influence recall)
   * `cfr_submit_fit_cmr.py loc cat-use ~/work/cmr_cfr/cfr/fits/v5 -s -n 5 -j 68 -t 0.000010 -r 50`
+
+## Simulation analysis 3 (decoding)
+
+* EEG classification
+  * Aperture-format pattern MAT-files were exported to a simpler pair of files, `sub-XXX_events.csv` and `sub-XXX_pattern.txt`. The CSV file can then be read into a Pandas DataFrame and the text file can be read into a numpy array. I don't know what script I used to do this. But it would have involved loading each pattern, using something like `get_dim(pat.dim, 'ev')` to get the events, converting to Psifr format, and writing them out. Saving the pattern would just involve accessing the pattern using something like `get_pattern(pat)` and writing using the Matlab save function.
+  * EEG pattern classification cross-validation run to get classifier evidence for each category on each trial.
+    * `cfr_decode_eeg.py` to decode a group of subjects and save out evidence for each.
