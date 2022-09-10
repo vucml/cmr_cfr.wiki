@@ -65,6 +65,8 @@ Get text for the 2015 version and copy just the improved articles:
 
 * `embed_articles ~/Dropbox/work/cmr_cfr/cfr/wiki2use/item_map.csv ~/Dropbox/work/cmr_cfr/cfr/wiki2use/articles_edited ~/Dropbox/work/cmr_cfr/cfr/wiki2use/vectors.hdf5`
 * Run `cmr_cfr/jupyter/create_patterns.ipynb` to generate `~/Dropbox/work/cmr_cfr/cfr/cfr_patterns.hdf5`
+* Run `cmr_cfr/jupyter/plot_schematic.ipynb` to generate a schematic illustrating the different components of context
+* Run `cmr_cfr/jupyter/plot_sem.ipynb` to create plots illustrating the semantic similarity model and sample weight matrices
 
 
 ## Simulation analysis 1 (components of context)
@@ -99,5 +101,7 @@ Get text for the 2015 version and copy just the improved articles:
 * EEG classification
   * Aperture-format pattern MAT-files were exported to a simpler pair of files, `sub-XXX_events.csv` and `sub-XXX_pattern.txt`. The CSV file can then be read into a Pandas DataFrame and the text file can be read into a numpy array. I don't know what script I used to do this. But it would have involved loading each pattern, using something like `get_dim(pat.dim, 'ev')` to get the events, converting to Psifr format, and writing them out. Saving the pattern would just involve accessing the pattern using something like `get_pattern(pat)` and writing using the Matlab save function.
   * EEG pattern classification cross-validation run to get classifier evidence for each category on each trial.
-    * `cfr_decode_eeg.py` to decode a group of subjects and save out evidence for each.
     * `cfr_decode_eeg.py ~/Dropbox/work/cmr_cfr/cfr/eeg/study_patterns/export ~/Dropbox/work/cmr_cfr/cfr/eeg/decode/logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
+
+* Context classification and statistics
+  * `jupyter/classify_context_eeg.ipynb`
