@@ -101,9 +101,9 @@ Get text for the 2015 version and copy just the improved articles:
 * Classification
   * Aperture-format pattern MAT-files were exported to a simpler pair of files, `sub-XXX_events.csv` and `sub-XXX_pattern.txt`. The CSV file can then be read into a Pandas DataFrame and the text file can be read into a numpy array. I don't know what script I used to do this. But it would have involved loading each pattern, using something like `get_dim(pat.dim, 'ev')` to get the events, converting to Psifr format, and writing them out. Saving the pattern would just involve accessing the pattern using something like `get_pattern(pat)` and writing using the Matlab save function.
   * EEG pattern classification cross-validation to get classifier evidence for each category on each trial:
-    * `cfr_decode_eeg.py ~/Dropbox/work/cmr_cfr/cfr/eeg/study_patterns/export ~/Dropbox/work/cmr_cfr/cfr/eeg/decode/logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
+    * `cfr-decode-eeg ~/Dropbox/work/cmr_cfr/cfr/eeg/study_patterns/export ~/Dropbox/work/cmr_cfr/cfr/eeg/decode/logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
   * Context pattern classification based on USE sublayer (including the same events included in the EEG data):
-    * `cfr_decode_context.py ~/Dropbox/work/cmr_cfr/cfr/cfr_eeg_mixed.csv ~/Dropbox/work/cmr_cfr/cfr/cfr_patterns.hdf5 ~/Dropbox/work/cmr_cfr/cfr/fits/v5/cmrs_fcf-loc-cat-use_sl-B_enc-B_rec_fix-B_rec_cat1-B_rec_use1 ~/Dropbox/work/cmr_cfr/cfr/eeg/decode/logreg_pmvpa_r10/ use logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
+    * `cfr-decode-context ~/Dropbox/work/cmr_cfr/cfr/cfr_eeg_mixed.csv ~/Dropbox/work/cmr_cfr/cfr/cfr_patterns.hdf5 ~/Dropbox/work/cmr_cfr/cfr/fits/v5/cmrs_fcf-loc-cat-use_sl-B_enc-B_rec_fix-B_rec_cat1-B_rec_use1 ~/Dropbox/work/cmr_cfr/cfr/eeg/decode/logreg_pmvpa_r10/ use logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
 
 * Classification statistics
   * `jupyter/plot_class_context.ipynb`
