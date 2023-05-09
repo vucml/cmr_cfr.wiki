@@ -6,7 +6,7 @@
 
 ### Install scripts
 
-* `conda create -n cfr python=3.8`
+* `conda create -n cfr python=3.10`
 * `conda activate cfr`
 * `git clone git@github.com:vucml/cmr_cfr.git`
 * `cd cmr_cfr`
@@ -72,11 +72,11 @@ Get text for the 2015 version and copy just the improved articles:
 ## Simulation analysis 1 (components of context)
 
 * Print commands to run parameter searches for the 7 model variants
-  * `cfr_submit_fit_cmr.py loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -t 0.000010 -n 5 -j 68 -r 50`
+  * `cfr-plan-fit-cmr loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -t 0.000010 -n 5 -j 68 -r 50`
 * Run cross-validation for model comparison purposes
-  * `cfr_submit_xval_cmr.py loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -t 0.000010 -k session -n 5 -j 68`
+  * `cfr-plan-xval-cmr loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -t 0.000010 -k session -n 5 -j 68`
 * Make HTML reports for the fits
-  * `cfr_plot_fit.py ~/work/cmr_cfr/cfr/cfr_eeg_mixed.csv ~/work/cmr_cfr/cfr/cfr_patterns.hdf5 ~/work/cmr_cfr/cfr/fits/v5/cmrs_fcf-loc`
+  * `cfr-plot-fit ~/work/cmr_cfr/cfr/cfr_eeg_mixed.csv ~/work/cmr_cfr/cfr/cfr_patterns.hdf5 ~/work/cmr_cfr/cfr/fits/v5/cmrs_fcf-loc`
 * Plot fitted behavior
   * Run `cmr_cfr/jupyter/plot_model_fit_sim1.ipynb`
 * Plot model comparison
@@ -86,15 +86,15 @@ Get text for the 2015 version and copy just the improved articles:
 ## Simulation analysis 2 (context updating)
 
 * Context updating rate (beta) can vary between sublayers of context
-  * `cfr_submit_fit_cmr.py loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50`
-  * `cfr_submit_xval_cmr.py loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -t 0.000010 -k session -n 5 -j 68 -p B_enc-B_rec`
+  * `cfr-plan-fit-cmr loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50`
+  * `cfr-plan-xval-cmr loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -k session`
 * All combinations of restricted beta parameters for the distributed sublayers
   * `cfr_restricted_models` - print all restricted models
-  * `cfr_submit_fit_cmr.py loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50 -f B_enc_cat=1,B_enc_use=1,B_enc_cat=1-B_enc_use=1,B_rec_cat=1,B_rec_use=1,B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_rec_cat=1-B_rec_use=1,B_enc_use=1-B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_enc_use=1-B_rec_cat=1-B_rec_use=1`
-  * `cfr_submit_xval_cmr.py loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 -s -t 0.000010 -k session -n 5 -j 68 -p B_enc-B_rec -f B_enc_cat=1,B_enc_use=1,B_enc_cat=1-B_enc_use=1,B_rec_cat=1,B_rec_use=1,B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_rec_cat=1-B_rec_use=1,B_enc_use=1-B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_enc_use=1-B_rec_cat=1-B_rec_use=1`
+  * `cfr-plan-fit-cmr loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50 -f B_enc_cat=1,B_enc_use=1,B_enc_cat=1-B_enc_use=1,B_rec_cat=1,B_rec_use=1,B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_rec_cat=1-B_rec_use=1,B_enc_use=1-B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_enc_use=1-B_rec_cat=1-B_rec_use=1`
+  * `cfr-plan-xval-cmr loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -k session -f B_enc_cat=1,B_enc_use=1,B_enc_cat=1-B_enc_use=1,B_rec_cat=1,B_rec_use=1,B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_rec_cat=1-B_rec_use=1,B_enc_use=1-B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_enc_use=1-B_rec_cat=1-B_rec_use=1`
 * The MP16 model (context only has localist units, but item-item associations can influence recall)
-  * `cfr_submit_fit_cmr.py loc cat-use ~/work/cmr_cfr/cfr/fits/v5 -s -n 5 -j 68 -t 0.000010 -r 50`
-  * `cfr_submit_xval_cmr.py loc cat-use ~/work/cmr_cfr/cfr/fits/v5 -s -t 0.000010 -k session -n 5 -j 68`
+  * `cfr-plan-fit-cmr loc cat-use ~/work/cmr_cfr/cfr/fits/v5 --sublayers -n 5 -j 68 -t 0.000010 -r 50`
+  * `cfr-plan-xval-cmr loc cat-use ~/work/cmr_cfr/cfr/fits/v5 --sublayers -n 5 -j 68 -t 0.000010 -k session`
 
 ## Simulation analysis 3 (decoding)
 
