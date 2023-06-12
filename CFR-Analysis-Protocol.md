@@ -72,11 +72,12 @@ Get text for the 2015 version and copy just the improved articles:
 ## Simulation analysis 1 (components of context)
 
 * Print commands to run parameter searches for the 7 model variants
-  * `cfr-plan-fit-cmr loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -t 0.000010 -n 5 -j 68 -r 50`
+  * `cfr-plan-fit-cmr cfr v5 loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none --sublayers -t 0.000010 -n 5 -j 68 -r 50`
 * Run cross-validation for model comparison purposes
-  * `cfr-plan-xval-cmr loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -t 0.000010 -k session -n 5 -j 68`
+  * `cfr-plan-xval-cmr cfr v5 loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none --sublayers -t 0.000010 -k session -n 5 -j 68`
 * Make HTML reports for the fits
-  * `cfr-plot-fit ~/work/cmr_cfr/cfr/cfr_eeg_mixed.csv ~/work/cmr_cfr/cfr/cfr_patterns.hdf5 ~/work/cmr_cfr/cfr/fits/v5/cmrs_fcf-loc`
+  * `models=$(echo cmrs_fcf-{loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use} | tr ' ' ,)`
+  * `cfr-plan-plot-fit cfr v5 $models`
 * Plot fitted behavior
   * Run `cmr_cfr/jupyter/plot_model_fit_sim1.ipynb`
 * Plot model comparison
@@ -86,15 +87,15 @@ Get text for the 2015 version and copy just the improved articles:
 ## Simulation analysis 2 (context updating)
 
 * Context updating rate (beta) can vary between sublayers of context
-  * `cfr-plan-fit-cmr loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50`
-  * `cfr-plan-xval-cmr loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -k session`
+  * `cfr-plan-fit-cmr cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50`
+  * `cfr-plan-xval-cmr cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -k session`
 * All combinations of restricted beta parameters for the distributed sublayers
-  * `cfr_restricted_models` - print all restricted models
-  * `cfr-plan-fit-cmr loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50 -f B_enc_cat=1,B_enc_use=1,B_enc_cat=1-B_enc_use=1,B_rec_cat=1,B_rec_use=1,B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_rec_cat=1-B_rec_use=1,B_enc_use=1-B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_enc_use=1-B_rec_cat=1-B_rec_use=1`
-  * `cfr-plan-xval-cmr loc-cat-use none ~/work/cmr_cfr/cfr/fits/v5 --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -k session -f B_enc_cat=1,B_enc_use=1,B_enc_cat=1-B_enc_use=1,B_rec_cat=1,B_rec_use=1,B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_rec_cat=1-B_rec_use=1,B_enc_use=1-B_rec_cat=1-B_rec_use=1,B_enc_cat=1-B_enc_use=1-B_rec_cat=1-B_rec_use=1`
+  * `fixed=$(cfr_restricted_models)`
+  * `cfr-plan-fit-cmr cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50 -f $fixed`
+  * `cfr-plan-xval-cmr cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -k session -f $fixed`
 * The MP16 model (context only has localist units, but item-item associations can influence recall)
-  * `cfr-plan-fit-cmr loc cat-use ~/work/cmr_cfr/cfr/fits/v5 --sublayers -n 5 -j 68 -t 0.000010 -r 50`
-  * `cfr-plan-xval-cmr loc cat-use ~/work/cmr_cfr/cfr/fits/v5 --sublayers -n 5 -j 68 -t 0.000010 -k session`
+  * `cfr-plan-fit-cmr cfr v5 loc cat-use --sublayers -n 5 -j 68 -t 0.000010 -r 50`
+  * `cfr-plan-xval-cmr cfr v5 loc cat-use --sublayers -n 5 -j 68 -t 0.000010 -k session`
 
 ## Simulation analysis 3 (decoding)
 
