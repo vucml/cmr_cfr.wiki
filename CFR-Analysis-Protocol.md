@@ -71,6 +71,8 @@ Get text for the 2015 version and copy just the improved articles:
 
 ## Simulation analysis 1 (components of context)
 
+Set up a Python virtual environment on the computer or cluster you are running on. Edit the `.profile` file to activate your Python environment and define STUDYDIR to point to the main simulation directory (with a subdirectory called `cfr`). The `$STUDYDIR/cfr` directory must contain a `cfr_data.csv` file with free-recall data and a `cfr_patterns.hdf5` file with network weights for the model for each item. Fit results will be saved in `$STUDYDIR/cfr/fits/$fit/$model`, where `$fit` is specified when running the scripts and `$model` is constructed based on the model specification.
+
 * Print commands to run parameter searches for the 7 model variants
   * `cfr-plan-fit-cmr cfr v5 loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none --sublayers -t 0.000010 -n 5 -j 68 -r 50`
 * Run cross-validation for model comparison purposes
